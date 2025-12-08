@@ -7,7 +7,7 @@ class PIR:
         self.etatprec = None
 
     def check(self, led):
-        etat = self.capteur.value()  # 0 ou 1
+        etat = self.capteur.value()
 
         if etat != self.etatprec:
             self.etatprec = etat
