@@ -1,5 +1,5 @@
 from machine import Pin
-
+#LED éteinte par défaut ?
 class Led:
     def __init__(self, pin):
         self.led = Pin(pin, Pin.OUT)

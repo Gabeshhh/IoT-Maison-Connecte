@@ -12,16 +12,14 @@ class SteamSensor:
         if etat != self.etat_precedent:
             self.etat_precedent = etat
 
-            temps = time.localtime()
-            heures = temps[3]
-            minutes = temps[4]
-            secondes = temps[5]
+            t = time.localtime()
+            h, m, s = t[3], t[4], t[5]
 
             if etat == 1:
-                print(f"Mouvement détecté à : {heures:02d}h{minutes:02d}s{secondes:02d} ! Changement d'état.")
-                led.off()
-            else:
-                print(f"Aucun mouvement détecté à : {heures:02d}h{minutes:02d}s{secondes:02d}.")
+                print(f"Vapeur détectée à : {h:02d}h{m:02d}m{s:02d}s! Changement d'état.")
                 led.on()
+            else:
+                print(f"Aucune vapeur à : {h:02d}h{m:02d}m{s:02d}s!")
+                led.off()
 
         time.sleep(0.1)
