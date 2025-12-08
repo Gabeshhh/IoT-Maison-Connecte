@@ -1,6 +1,6 @@
 from machine import Pin, PWM
 
-class Servos:
+class Servomotors:
     def __init__(self, pin1, pin2):
         self.servo1 = PWM(Pin(pin1), freq=50)
         self.servo2 = PWM(Pin(pin2), freq=50)
@@ -9,7 +9,7 @@ class Servos:
     
     def set_angle1(self, angle):
         self.angle1 = max(0, min(180, angle))
-        duty = int(40 + (self.angle1 / 180) * 115)  # correspond à 1ms-2ms
+        duty = int(40 + (self.angle1 / 180) * 115)
         self.servo1.duty(duty)
         print(f"Servo 1 à {self.angle1}°")
 

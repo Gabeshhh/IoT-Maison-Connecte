@@ -1,7 +1,7 @@
 from mfrc522 import MFRC522
 from machine import Pin, SPI
 
-class RFIDReader:
+class RFID:
     def __init__(self, sck, mosi, miso, rst, cs):
         spi = SPI(1, baudrate=1000000, sck=Pin(sck), mosi=Pin(mosi), miso=Pin(miso))
         self.rdr = MFRC522(spi, Pin(cs), Pin(rst))

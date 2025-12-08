@@ -1,4 +1,12 @@
 class PinsConfig:
-    LED = 2
-    PIR = 4
-    STEAM = 5
+    buttons = (16, 27)
+    buzzer = 25
+    gas_sensor = 23
+    temp_humi_sensor = 17
+    lcd_screen = (21, 22)
+    motor = (19, 18)
+    pir_sensor = 14
+    rfid_reader = (21, 22)
+    servos = (5, 13)
+    steam_sensor = 34
+    yellow_led = 12

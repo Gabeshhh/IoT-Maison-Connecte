@@ -1,7 +1,7 @@
 import dht
 from machine import Pin
 
-class TempHumidity:
+class HTempSensor:
     def __init__(self, pin):
         self.capteur = dht.DHT11(Pin(pin))  # ou DHT22 selon ton capteur
 
