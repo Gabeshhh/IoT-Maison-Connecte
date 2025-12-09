@@ -4,7 +4,7 @@ class Buttons:
     def __init__(self, pin1, pin2):
         self.button1 = Pin(pin1, Pin.IN, Pin.PULL_UP)
         self.button2 = Pin(pin2, Pin.IN, Pin.PULL_UP)
-        self.etat_prec1 = 1  # pull-up = état haut par défaut
+        self.etat_prec1 = 1
         self.etat_prec2 = 1
 
     def check(self):

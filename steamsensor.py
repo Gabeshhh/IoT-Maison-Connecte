@@ -6,20 +6,24 @@ class SteamSensor:
         self.capteur = Pin(pin, Pin.IN)
         self.etat_precedent = None
 
-    def check(self, led):
+    def detect(self):
+        """Retourne simplement si de la vapeur est détectée."""
+        return self.capteur.value() == 1
+
+    def check(self, led=None):
+        """Version avancée avec logs + option de LED."""
         etat = self.capteur.value()
 
         if etat != self.etat_precedent:
             self.etat_precedent = etat
 
-            t = time.localtime()
-            h, m, s = t[3], t[4], t[5]
+            h, m, s = time.localtime()[3:6]
 
             if etat == 1:
-                print(f"Vapeur détectée à : {h:02d}h{m:02d}m{s:02d}s! Changement d'état.")
-                led.on()
+                print(f"Vapeur détectée à : {h:02d}:{m:02d}:{s:02d}")
+                if led: led.on()
             else:
-                print(f"Aucune vapeur à : {h:02d}h{m:02d}m{s:02d}s!")
-                led.off()
+                print(f"Aucune vapeur à : {h:02d}:{m:02d}:{s:02d}")
+                if led: led.off()
 
         time.sleep(0.1)

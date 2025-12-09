@@ -8,7 +8,6 @@ class RGBLed:
         self.off()
 
     def set_color(self, r, g, b):
-        """Valeurs de 0 à 1023 (0 = éteint, 1023 = maximum)."""
         self.red.duty(r)
         self.green.duty(g)
         self.blue.duty(b)

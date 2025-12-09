@@ -1,35 +1,114 @@
-from PinsConfig import PinsConfig
-import Buttons
-import Buzzer
-import GasSensor
-import HTempSensor
-import LCDScreen
-import Motor
-import PIR
-import RFID
-import Servomotors
-import SteamSensor
-import YellowLed
-import RGBLed
+from GasSensor import GasSensor
+from Motor import Motor
+from Servomotors import DoorServo, WindowServo
+from RFID import RFID
+from SteamSensor import SteamSensor
+from HTempSensor import HTempSensor
+from LCDScreen import LCDScreen
+from YellowLed import YellowLed
+from PIR import PIR
+from Buttons import Buttons
+from Buzzer import Buzzer
 
-# composants mono-pin
-buzzer = Buzzer.Buzzer(PinsConfig.Buzzer)
-gas_sensor = GasSensor.GasSensor(PinsConfig.GasSensor)
-temp_humi_sensor = HTempSensor.HTempSensor(PinsConfig.HTempSensor)
-pir_sensor = PIR.PIR(PinsConfig.PIR)
-steam_sensor = SteamSensor.SteamSensor(PinsConfig.steam_sensor)
-yellow_led = YellowLed.YellowLed(PinsConfig.yellow_led)
-rgb_led = RGBLed.RGBLed(PinsConfig.rgb_led)
+import time
 
-# composants multi-pins
-buttons = Buttons.Buttons(*PinsConfig.Buttons)
-lcd_screen = LCDScreen.LCDScreen(*PinsConfig.LCDScreen)
-motor = Motor.Motor(*PinsConfig.Motor)
-rfid_reader = RFID.RFID(*PinsConfig.RFID)
-servos = Servomotors.Servomotors(*PinsConfig.Servomotors)
+
+gas = GasSensor()
+motor = Motor()
+door_servo = DoorServo()
+window_servo = WindowServo()
+
+rfid = RFID()
+
+steam = SteamSensor()
+htemp = HTempSensor()
+
+lcd = LCDScreen()
+yellow_led = YellowLed()
+
+pir = PIR()
+buttons = Buttons()
+buzzer = Buzzer()
+
+# fonctions de scénarios
+def scenario_gaz():
+    if gas.detect():
+        print("Gaz détecté")
+
+        motor.on()
+        door_servo.open()
+
+        # attendre la fin de la détection du gaz
+        while gas.detect():
+            time.sleep(0.5)
+
+        motor.off()
+        door_servo.close()
+
+
+def scenario_rfid():
+    if rfid.card_detected():
+        print("Carte RFID détectée")
+
+        door_servo.open()
+        time.sleep(10)
+        door_servo.close()
+
+
+def scenario_vapeur_humidite_temperature():
+
+    if steam.detect():
+        print("Vapeur détectée")
+
+        h, t = htemp.read_values()
+        lcd.display(f"H: {h}%  T: {t}C")
+
+        # 1er seuil
+        if h > 60 or t > 30:
+            yellow_led.on()
+
+        # 2e seuil
+        if h > 80 or t > 40:
+            motor.on()
+            window_servo.open()
+
+            # attendre une redescente des valeurs
+            while True:
+                h, t = htemp.read_values()
+                if h <= 60 and t <= 30:
+                    break
+                time.sleep(0.5)
+
+            motor.off()
+            window_servo.close()
+
+
+def scenario_pir_boutons_buzzer():
+
+    if pir.motion_detected():
+        print("Mouvement détecté")
+
+        buttons.enable()
+
+        if buttons.two_pressed():
+            buzzer.on()
+            time.sleep(3)
+            buzzer.off()
+
+        else:
+            buttons.disable()
+
+
+print("Système démarré.")
 
 while True:
-    pir.check(led)
+
+    scenario_gaz()
+    scenario_rfid()
+    scenario_vapeur_humidite_temperature()
+    scenario_pir_boutons()
+
+    time.sleep(0.05)
 
 """
 exemple d'utilisation RGB LED

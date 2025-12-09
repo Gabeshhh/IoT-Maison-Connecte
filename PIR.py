@@ -12,7 +12,6 @@ class PIR:
         if etat != self.etatprec:
             self.etatprec = etat
 
-            # Récupération de l'heure formatée
             t = time.localtime()
             h, m, s = t[3], t[4], t[5]
 
@@ -23,5 +22,4 @@ class PIR:
                 print(f"Aucun mouvement détecté à : {h:02d}h{m:02d}m{s:02d}s!")
                 led.on()
 
-        # On limite la boucle interne
         time.sleep(0.1)
